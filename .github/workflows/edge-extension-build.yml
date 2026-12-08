@@ -1,6 +1,7 @@
 name: Build Edge Extension
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/universal-tab-audio
