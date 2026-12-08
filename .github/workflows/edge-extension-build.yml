@@ -1,0 +1,42 @@
+name: Build Edge Extension
+
+on:
+  push:
+    branches:
+      - feature/universal-tab-audio
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Install extension dependencies
+        working-directory: extension
+        run: npm ci
+      - name: Build Edge extension
+        working-directory: extension
+        run: npm run build
+        env:
+          VITE_BACKEND_URL: https://sokuji.kizuna.ai
+      - name: Verify extension output
+        run: test -f extension/dist/manifest.json
+      - name: Upload unpacked extension
+        uses: actions/upload-artifact@v6
+        with:
+          name: sokuji-edge-extension
+          path: extension/dist/
+          if-no-files-found: error
+          retention-days: 7
