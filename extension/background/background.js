@@ -149,7 +149,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     const url = new URL(tab.url);
 
     // Check if the current site is in the enabled sites list
-    const isEnabledSite = ENABLED_SITES.some(site =>
+    const isEnabledSite = url.protocol === 'http:' || url.protocol === 'https:' || ENABLED_SITES.some(site =>
       url.hostname === site || url.hostname.endsWith('.' + site));
 
     if (isEnabledSite) {
@@ -190,7 +190,7 @@ chrome.tabs.onActivated.addListener(async (activeInfo) => {
     if (!tab.url) return;
 
     const url = new URL(tab.url);
-    const isEnabledSite = ENABLED_SITES.some(site =>
+    const isEnabledSite = url.protocol === 'http:' || url.protocol === 'https:' || ENABLED_SITES.some(site =>
       url.hostname === site || url.hostname.endsWith('.' + site));
 
     if (isEnabledSite) {
@@ -235,7 +235,7 @@ chrome.action.onClicked.addListener((tab) => {
   } catch {
     return;
   }
-  const isEnabledSite = ENABLED_SITES.some(site =>
+  const isEnabledSite = url.protocol === 'http:' || url.protocol === 'https:' || ENABLED_SITES.some(site =>
     url.hostname === site || url.hostname.endsWith('.' + site));
   if (!isEnabledSite) return;
 
