@@ -23,13 +23,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: extension/package-lock.json
-      - name: Install extension dependencies
-        working-directory: extension
-        run: npm install --no-audit --no-fund
+          cache-dependency-path: package-lock.json
+      - name: Install repository dependencies
+        run: npm ci
       - name: Build Edge extension
-        working-directory: extension
-        run: npm run build
+        run: npm run extension:build
         env:
           VITE_BACKEND_URL: https://sokuji.kizuna.ai
       - name: Verify extension output
